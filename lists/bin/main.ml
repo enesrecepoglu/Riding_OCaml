@@ -96,3 +96,9 @@ let extensions filenames =
       | None | Some ("",_) | Some (_,"") -> None
       | Some (_, ext) -> Some ext)
   |> List.dedup_and_sort ~compare:String.compare
+
+
+  (**Notice that since we're using [Base], we can use [%] instead of [mod]
+  but if we don't use [Base], we have to use [mod]. 
+    [find] return first occurence of the predicate or the function in the [list] *)
+let first_even = List.find ~f:(fun x -> x % 2 = 0) [1;6;4;9;10];;
