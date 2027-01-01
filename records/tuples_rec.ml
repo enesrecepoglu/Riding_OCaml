@@ -6,7 +6,10 @@ type point = float * float
 
 let p : point = (3., 4.14)
 
+(*variants have "or meaning" for example TNormal or TFire or TWater *)
 type ptype = TNormal | TFire | TWater
+
+(*but records have "and meaning" for example name field and hp field and ptype field *)
 type mon = {
     name : string;
     hp : int;
