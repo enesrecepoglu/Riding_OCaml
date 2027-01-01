@@ -41,3 +41,11 @@ let pad str length =
 let render_row row widths = 
   let padded =  List.map2_exn row widths ~f:pad in
   "| " ^ String.concat ~sep:" | " padded ^ " |"
+
+
+let render_table header rows = 
+  let widths = max_width header rows in
+  String.concat ~sep:"\n"
+    (render_row header widths 
+      :: render_separator widths 
+      :: List.map rows ~f:(fun row -> render_row row widths));;
