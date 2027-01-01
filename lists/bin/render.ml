@@ -33,4 +33,11 @@ let render_separator widths =
   let pieces = List.map widths
       ~f:(fun w -> String.make w '-')
   in
-  "|-" ^ String.concat ~sep:"-+-" pieces ^ "-|";;
+  "|-" ^ String.concat ~sep:"-+-" pieces ^ "-|"
+
+let pad str length = 
+  str ^ String.make (length - String.length str) ' '
+
+let render_row row widths = 
+  let padded =  List.map2_exn row widths ~f:pad in
+  "| " ^ String.concat ~sep:" | " padded ^ " |"
