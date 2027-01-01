@@ -27,6 +27,8 @@ match cham with
 match cham with
     {name; hp; ptype} -> hp;;
 *)
+
+(*Stack data type*)
 type 'a stack = {
     lst : 'a list;
 }
