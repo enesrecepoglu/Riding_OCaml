@@ -1,9 +1,6 @@
 open Base
 open Stdio
 
-
-
-
 (*let reverse_lst = 
   List.fold ~init:[] ~f:(fun acc hd -> hd :: acc) [1;2;3;4];;*)
 
@@ -31,7 +28,7 @@ let max_width header rows =
         ~init:(length header)
         ~f:(fun acc rows ->
             List.map2_exn ~f:Int.max acc (length rows))
-
+(*String.make makes [n] sequences of chars. so it takes [n] and [c]*)
 let render_separator widths =
   let pieces = List.map widths
       ~f:(fun w -> String.make w '-')
