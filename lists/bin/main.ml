@@ -107,3 +107,12 @@ let first_even = List.find ~f:(fun x -> x % 2 = 0) [1;6;4;9;10];;
   and [list] to test against. It [tests] or [filters] the list against the predicate and return
   a [list] *)
 let filtered_list = List.filter ~f:(fun x -> x % 2 = 0) [1;6;4;9;10];;
+
+
+(**[List.partition_tf] in [Base] is same as [List.partition] in stdlib.
+  It takes a predicate and list but return [2 lists], 
+  the [1st.list] of element for which predicate was [true] and
+  the [2nd.list] of element for which predicate was [false]. So it partitions
+  the list into 2 lists :)
+*)
+let partitioned_list = List.partition_tf ~f:(fun x -> x % 2 = 0) [1;6;4;9;10]
