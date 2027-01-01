@@ -93,6 +93,6 @@ let extensions filenames =
   List.filter_map filenames ~f:(
     fun fname ->
       match String.rsplit2 ~on:'.' fname with
-      | None | Some ("",_) -> None
+      | None | Some ("",_) | Some (_,"") -> None
       | Some (_, ext) -> Some ext)
   |> List.dedup_and_sort ~compare:String.compare
