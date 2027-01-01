@@ -32,3 +32,8 @@ let max_width header rows =
         ~f:(fun acc rows ->
             List.map2_exn ~f:Int.max acc (length rows))
 
+let render_separator widths =
+  let pieces = List.map widths
+      ~f:(fun w -> String.make w '-')
+  in
+  "|-" ^ String.concat ~sep:"-+-" pieces ^ "-|";;
