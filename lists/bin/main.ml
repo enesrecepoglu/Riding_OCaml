@@ -126,7 +126,7 @@ let (ml_files, other_files) =
       List.partition_tf ["foo.c";"bar.mli";"baz.mli";"mo.py"] 
         ~f:is_ocaml_source
 
-let remove_sequential_duplicates lst =
+let rec remove_sequential_duplicates lst =
   match lst with 
   | [] -> []
   | [x] -> [x]
