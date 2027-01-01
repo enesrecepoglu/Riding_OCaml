@@ -116,3 +116,20 @@ let filtered_list = List.filter ~f:(fun x -> x % 2 = 0) [1;6;4;9;10];;
   the list into 2 lists :)
 *)
 let partitioned_list = List.partition_tf ~f:(fun x -> x % 2 = 0) [1;6;4;9;10]
+
+let is_ocaml_source filename = 
+  match String.rsplit2 filename ~on:'.' with
+  | Some (_,("ml" | "mli")) -> true
+  | _ -> false
+
+let (ml_files, other_files) = 
+      List.partition_tf ["foo.c";"bar.mli";"baz.mli";"mo.py"] 
+        ~f:is_ocaml_source
+
+let remove_sequential_duplicates lst =
+  match lst with 
+  | [] -> []
+  | [x] -> [x]
+  | frst :: sec :: tl ->
+    if frst = sec then remove_sequential_duplicates (sec :: tl)
+    else frst :: remove_sequential_duplicates (sec :: tl)
