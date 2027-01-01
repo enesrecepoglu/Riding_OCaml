@@ -102,3 +102,8 @@ let extensions filenames =
   but if we don't use [Base], we have to use [mod]. 
     [find] return first occurence of the predicate or the function in the [list] *)
 let first_even = List.find ~f:(fun x -> x % 2 = 0) [1;6;4;9;10];;
+
+(**[List.filter] is similar to [find], It takes a [predicate] or [function] to test  
+  and [list] to test against. It [tests] or [filters] the list against the predicate and return
+  a [list] *)
+let filtered_list = List.filter ~f:(fun x -> x % 2 = 0) [1;6;4;9;10];;
