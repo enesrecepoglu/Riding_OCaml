@@ -86,4 +86,13 @@ let max_widths header rows =
     ~f: (fun acc row ->
         List.map2_exn ~f:Int.max acc (length row));;
 
-    
+
+
+
+let extensions filenames = 
+  List.filter_map filenames ~f:(
+    fun fname ->
+      match String.rsplit2 ~on:'.' fname with
+      | None | Some ("",_) -> None
+      | Some (_, ext) -> Some ext)
+  |> List.dedup_and_sort ~compare:String.compare
